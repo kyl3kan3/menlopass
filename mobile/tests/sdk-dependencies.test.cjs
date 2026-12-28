@@ -39,7 +39,14 @@ test('the real offline Expo checker rejects an incompatible installed React', t 
   fs.writeFileSync(path.join(fixture, 'app.json'), JSON.stringify({ expo: { name: 'fixture', slug: 'fixture' } }));
   fs.mkdirSync(path.join(fixture, 'node_modules/react'), { recursive: true });
   fs.writeFileSync(path.join(fixture, 'node_modules/react/package.json'), JSON.stringify({ name: 'react', version: '18.2.0' }));
-  fs.symlinkSync(path.dirname(require.resolve('expo/package.json')), path.join(fixture, 'node_modules/expo'), 'junction');
+  // The offline checker reads the installed SDK version and its bundled versions.
+  // Copy those manifests so the fixture also works on hosts without junctions.
+  const sdk = path.dirname(require.resolve('expo/package.json'));
+  const fixtureSdk = path.join(fixture, 'node_modules/expo');
+  fs.mkdirSync(fixtureSdk);
+  for (const name of ['package.json', 'bundledNativeModules.json']) {
+    fs.copyFileSync(path.join(sdk, name), path.join(fixtureSdk, name));
+  }
   let output = '';
   const status = checkSdkDependencies({ projectRoot: fixture, spawn: (command, args, options) => {
     const result = spawnSync(command, args, { ...options, encoding: 'utf8', stdio: 'pipe' });
