@@ -1,6 +1,6 @@
 # November 7 audit fixes
 
-The release preserves the production onboarding experiment from `06b90b2` and addresses the findings recorded in `APP-AUDIT-2026-11-07.md`. The installed iOS runtime remains `1.2.3-native-tracking-2`; no native dependency, module, or app configuration is changed from that deployed baseline.
+The release preserves the production onboarding experiment from `06b90b2` and addresses the audit findings summarized in the table below (ongoing coverage includes `test-audit-flows.js` and `sw.js`). The installed iOS runtime remains `1.2.3-native-tracking-2`; no native dependency, module, or app configuration is changed from that deployed baseline.
 
 | Finding | Change |
 |---|---|
